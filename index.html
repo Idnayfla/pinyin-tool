@@ -10,9 +10,11 @@
 <body>
     <button>Start</button>
     <div id="output"></div>
+    <textarea id="input" placeholder="Speak or type Chinese"></textarea>
     <script src="https://cdn.jsdelivr.net/npm/pinyin-pro"></script>
     <script>
         const output = document.getElementById("output");
+        document.getElementById("input").addEventListener("input", () => output.textContent = pinyinPro.pinyin(document.getElementById("input").value));
         document.querySelector("button").onclick = () => {
             const rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
             rec.lang = "zh-CN";
@@ -26,7 +28,5 @@
         };
     </script>
 </body>
-
-
 
 </html>
